@@ -1,0 +1,11 @@
+MAGIC      = "P404PQ\0"              # 7 bytes
+VERSION    = 0x01                    # 1 byte
+ALG_IDS    = kyber768 | threefish1024 | siv | sphincs+-sha2-128s
+RECIP_PKID = 32 bytes (hash of Kyber public key)
+KEM_CT_LEN = 2 bytes (big-endian)
+KEM_CT     = Kyber ciphertext (var ~1KB)
+AD_LEN     = 2 bytes (big-endian)    # optional associated data length
+AD         = bytes (if any)
+CIPHERTEXT = Threefish-1024-SIV(plaintext; AD=header_without_signature)
+SIG_LEN    = 2 bytes
+SIG        = SPHINCS+ signature over [header || ciphertext]
